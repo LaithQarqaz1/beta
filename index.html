@@ -3,7 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Brainset Coaching Academy</title>
+    <title>Brainset Coaching Academy | Relationship Coaching & Mindset Support</title>
+    <meta
+      name="description"
+      content="Brainset Coaching Academy offers relationship coaching, mindset support, and practical tools to build calm, clarity, and lasting change. Sessions in Arabic and English."
+    />
+    <meta
+      name="keywords"
+      content="relationship coaching, mindset coaching, life coach, NLP coaching, couples support, anxiety support, Arabic coach, English coach, Hamilton Ohio coaching"
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="googlebot" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://brainsetcoachingacademy.com/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <meta property="og:site_name" content="Brainset Coaching Academy" />
+    <meta property="og:title" content="Brainset Coaching Academy | Relationship Coaching & Mindset Support" />
+    <meta
+      property="og:description"
+      content="Relationship coaching, mindset support, and gentle accountability to help you build calm, clarity, and lasting change."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brainsetcoachingacademy.com/" />
+    <meta property="og:image" content="https://brainsetcoachingacademy.com/imgs/IMG-20251108-WA0338.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Brainset Coaching Academy" />
+    <meta
+      name="twitter:description"
+      content="Relationship coaching and mindset support in Arabic and English."
+    />
+    <meta name="twitter:image" content="https://brainsetcoachingacademy.com/imgs/IMG-20251108-WA0338.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -696,6 +724,52 @@
         margin-top: 14px;
         font-size: 0.9rem;
         color: var(--muted);
+      }
+
+      .sms-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 14px 6px 10px;
+        border-radius: 999px;
+        background: linear-gradient(120deg, rgba(193, 91, 58, 0.16), rgba(227, 138, 98, 0.22));
+        border: 1px solid rgba(193, 91, 58, 0.28);
+        color: var(--rust-dark);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        box-shadow: 0 10px 20px rgba(193, 91, 58, 0.16);
+        position: relative;
+        transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+        margin-left: 6px;
+        font-size: 0.9rem;
+      }
+
+      .sms-link::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #c15b3a 0%, #9e3f27 70%);
+        box-shadow: 0 0 0 3px rgba(193, 91, 58, 0.2);
+        flex: 0 0 9px;
+      }
+
+      .sms-link::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        bottom: -6px;
+        width: 12px;
+        height: 12px;
+        background: rgba(243, 213, 199, 0.65);
+        border-left: 1px solid rgba(193, 91, 58, 0.2);
+        border-bottom: 1px solid rgba(193, 91, 58, 0.2);
+        transform: rotate(45deg);
+      }
+
+      .sms-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(193, 91, 58, 0.22);
       }
 
       input,
@@ -1576,8 +1650,8 @@
             <h2>Are you ready to improve your relationships?</h2>
             <p>
               Tell us what you are carrying, what you want to change, and where you want support.
-              Call or text <strong>+1 (513) 999-4900</strong> or email
-              <strong>office@elevatedguidance.co</strong>.
+              Call or text <strong>+1 (513) 999-4900</strong> or send a quick note:
+              <a class="sms-link" href="sms:+15139994900">Write for us</a>.
             </p>
           </div>
           <form id="booking-form" data-endpoint="https://floral-boat-6c4e.laithqarqaz1.workers.dev/">
@@ -1625,6 +1699,7 @@
         <div class="footer-contact">
           <span class="footer-label">Contact</span>
           <a href="mailto:Coach@mindsetacademy.com">Coach@mindsetacademy.com</a>
+          <a href="rankings.html">Insights &amp; Guides</a>
           <span class="footer-location">Hamilton, Ohio USA</span>
         </div>
       </div>
