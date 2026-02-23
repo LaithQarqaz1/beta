@@ -243,21 +243,38 @@
       main {
         display: flex;
         flex-direction: column;
-        gap: clamp(56px, 7vw, 110px);
+        gap: clamp(80px, 9vw, 140px);
       }
 
       main section {
         --section-bg: var(--cream);
         --wave-height: clamp(22px, 3.2vw, 36px);
+        --edge-fade-height: clamp(34px, 5vw, 56px);
         padding: clamp(36px, 6vw, 90px) clamp(18px, 6vw, 90px);
         position: relative;
-        background: var(--section-bg);
+        background: linear-gradient(
+          180deg,
+          var(--section-bg) 0%,
+          var(--section-bg) calc(100% - var(--edge-fade-height)),
+          rgba(255, 255, 255, 0) 100%
+        );
         border-radius: 0 0 36px 36px;
-        border: 1px solid var(--border);
-        border-top: 0;
-        box-shadow: 0 18px 45px rgba(29, 26, 23, 0.06);
+        border: 0;
+        box-shadow: 0 22px 52px rgba(29, 26, 23, 0.06);
         overflow: hidden;
         isolation: isolate;
+        -webkit-mask-image: linear-gradient(
+          180deg,
+          #000 0%,
+          #000 calc(100% - var(--edge-fade-height)),
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          180deg,
+          #000 0%,
+          #000 calc(100% - var(--edge-fade-height)),
+          transparent 100%
+        );
       }
 
       main section:first-of-type {
@@ -293,10 +310,9 @@
 
       .soft-panel {
         --section-bg: var(--cream);
-        background: var(--cream);
         border-radius: inherit;
         box-shadow: 0 25px 60px rgba(29, 26, 23, 0.08);
-        border: 1px solid var(--border);
+        border: 0;
       }
 
 
@@ -474,7 +490,16 @@
       .welcome-video {
         width: 100%;
         border-radius: 20px;
-        background: #000;
+        background: #fff;
+        display: block;
+      }
+
+      .welcome-logo {
+        width: min(420px, 78vw);
+        max-width: 100%;
+        justify-self: center;
+        border: 5px solid #fff;
+        border-radius: 24px;
       }
 
       .video-card h3 {
@@ -1196,6 +1221,7 @@
       @media (max-width: 520px) {
         main section {
           --wave-height: 22px;
+          --edge-fade-height: 22px;
           padding: 32px 18px;
           border-radius: 0 0 28px 28px;
         }
@@ -1407,17 +1433,18 @@
 
       <section class="soft-panel reveal delay-2">
         <div class="section-header">
-          <h2>Watch the short welcome video.</h2>
+          <h2>Take a quick look at our academy identity.</h2>
           <p>
-            A 90-second introduction to how we coach, what to expect, and why this work feels
-            different.
+            The official Brainset Coaching Academy logo and visual mark.
           </p>
         </div>
-        <div class="video-card" aria-label="Welcome video">
-          <video class="welcome-video" controls poster="imgs/IMG-20251108-WA0339.jpg">
-            <source src="videos/welcome.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+        <div class="video-card" aria-label="Welcome image">
+          <img
+            class="welcome-video welcome-logo"
+            src="imgs/brainset-logo.jpg"
+            alt="Brainset Coaching Academy logo"
+            loading="lazy"
+          />
           <div>
             <h3>Meet your coach and the method.</h3>
             <p>A warm hello and a simple look at what coaching with us feels like.</p>
