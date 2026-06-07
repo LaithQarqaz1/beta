@@ -38,6 +38,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <style>
       :root {
         color-scheme: light;
@@ -845,6 +846,20 @@
 
       .form-status.is-error {
         color: #b1422a;
+      }
+
+      .turnstile-wrap {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .turnstile-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
       }
 
       .hp-field {
@@ -1693,6 +1708,14 @@
               <label>Company</label>
               <input type="text" name="company" tabindex="-1" autocomplete="off" />
             </div>
+            <div class="turnstile-wrap">
+              <div
+                class="cf-turnstile"
+                data-sitekey="0x4AAAAAABmiVmi7wosqeHQT"
+                data-theme="light"
+              ></div>
+              <p class="turnstile-note">Security verification is required before sending.</p>
+            </div>
             <button class="cta primary" type="submit">Reserve my session</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -1860,6 +1883,21 @@
           return field ? field.value.trim() : "";
         };
 
+        const getTurnstileToken = () => {
+          const field = form.querySelector("[name=\"cf-turnstile-response\"]");
+          return field ? field.value.trim() : "";
+        };
+
+        const resetTurnstile = () => {
+          if (window.turnstile && typeof window.turnstile.reset === "function") {
+            try {
+              window.turnstile.reset();
+            } catch (_) {
+              // Ignore reset errors; the next page load or user retry can render a new challenge.
+            }
+          }
+        };
+
         form.addEventListener("submit", async (event) => {
           event.preventDefault();
 
@@ -1869,13 +1907,26 @@
             return;
           }
 
+          const turnstileToken = getTurnstileToken();
+          if (!turnstileToken) {
+            const errorMessage = "Please complete the security verification before sending.";
+            setStatus(errorMessage, true);
+            openStatusModal("error", errorMessage);
+            return;
+          }
+
           const payload = {
             name: getValue("[name=\"name\"]"),
             email: getValue("[name=\"email\"]"),
             phone: getValue("[name=\"phone\"]"),
             language: getValue("[name=\"language\"]"),
             message: getValue("[name=\"message\"]"),
-            source: window.location.href
+            source: window.location.href,
+            securityToken: turnstileToken,
+            turnstileToken,
+            cfTurnstileToken: turnstileToken,
+            cfTurnstileResponse: turnstileToken,
+            "cf-turnstile-response": turnstileToken
           };
 
           if (getValue("[name=\"company\"]")) {
@@ -1914,12 +1965,18 @@
             form.reset();
           } catch (err) {
             const message = String(err?.message || "");
-            const errorMessage = message.toLowerCase().includes("session")
+            const lowerMessage = message.toLowerCase();
+            const errorMessage = lowerMessage.includes("session")
               ? "We could not start a secure session. Please refresh and try again."
-              : "Sorry, we could not send your request. Please WhatsApp or call us.";
+              : lowerMessage.includes("turnstile") ||
+                lowerMessage.includes("security") ||
+                lowerMessage.includes("captcha")
+                ? "Security verification failed. Please complete the check and try again."
+                : "Sorry, we could not send your request. Please WhatsApp or call us.";
             setStatus(errorMessage, true);
             openStatusModal("error", errorMessage);
           } finally {
+            resetTurnstile();
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.textContent = defaultText;
