@@ -140,7 +140,13 @@
           <li><a href="#coach">المؤسس</a></li>
           <li><a href="#faq">أسئلة شائعة</a></li>
         </ul>
-        <a class="lang-switch" href="/" lang="en" hreflang="en">English</a>
+        <details class="lang-menu">
+          <summary class="lang-btn" aria-label="اختيار اللغة"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>اللغة</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul class="lang-list">
+            <li><a href="/" lang="en" hreflang="en">English</a></li>
+            <li><a href="/ar/" lang="ar" hreflang="ar" aria-current="true">العربية</a></li>
+          </ul>
+        </details>
         <a class="btn btn--sm" href="#contact"><span>ابدأ من هنا</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </nav>
     </header>
@@ -148,30 +154,33 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="chip rise"><span class="dot" aria-hidden="true"></span>جلسات أونلاين · بالعربية والإنجليزية</p>
+            <p class="chip rise"><span class="dot" aria-hidden="true"></span>كوتشينج فردي أونلاين</p>
             <h1 id="hero-title" class="rise" style="--d:.1s">ابنِ عقلية <em>هادئة وواثقة</em> ترافقك في كل مواسم حياتك.</h1>
-            <p class="hero-lead rise" style="--d:.2s">إذا كنت تحمل الضغط وحدك بصمت، فأنت لست وحدك. هذه مساحة هادئة وثابتة للتغيير الحقيقي: نساعدك على تهدئة الضجيج الداخلي، وعلى الصدق مع نفسك بأمان، وعلى اتخاذ خطوات واعية تقوّي علاقاتك وسلامك الداخلي. جلسات كوتشينج أونلاين بالعربية والإنجليزية.</p>
+            <p class="hero-lead rise" style="--d:.2s">إذا كنت تحمل الضغط وحدك بصمت، فأنت لست وحدك. هذه مساحة هادئة وثابتة للتغيير الحقيقي: نساعدك على تهدئة الضجيج الداخلي، وعلى الصدق مع نفسك بأمان، وعلى اتخاذ خطوات واعية تقوّي علاقاتك وسلامك الداخلي. جلسات كوتشينج فردية أونلاين.</p>
             <div class="hero-cta rise" style="--d:.3s">
-              <a class="btn " href="#contact"><span>احجز مكالمة وضوح</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+              <a class="btn btn--orange" href="#contact"><span>احجز مكالمة وضوح</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
               <a class="link-arrow" href="#journey">اعرف كيف نعمل</a>
             </div>
-            <ul class="checks rise" style="--d:.4s">
+            <ul class="hero-pills rise" style="--d:.4s">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>إرشاد آمن بلا أحكام</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>خطط عمل مخصصة</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>تقدّم تشعر به</li>
             </ul>
           </div>
           <div class="hero-visual rise" style="--d:.25s">
-            <div class="arch">
+            <figure class="hv-main">
               <img src="/imgs/IMG-20251108-WA0338.jpg" width="1024" height="683" alt="كوتش مبتسم خلال جلسة كوتشينج فردية في غرفة هادئة ومضيئة" fetchpriority="high" />
+            </figure>
+            <figure class="hv-second">
+              <img src="/imgs/IMG-20251108-WA0339.jpg" width="1024" height="534" alt="متحدث يخاطب جمهوراً جالساً في ندوة" />
+            </figure>
+            <div class="hv-badge" aria-hidden="true">
+              <svg class="ring" viewBox="0 0 120 120" focusable="false"><defs><path id="ring-path" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#ring-path" textLength="284" lengthAdjust="spacing">ONLINE COACHING · ONE-TO-ONE · </textPath></text></svg>
+              <img src="/imgs/brainset-mark.png" width="50" height="50" alt="" />
             </div>
             <div class="glass-card gc-a">
               <span class="gc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
               <div><strong>نرد عادةً خلال 12 ساعة</strong><span>مكالمة الوضوح الأولى خلال أيام قليلة</span></div>
-            </div>
-            <div class="glass-card gc-b">
-              <span class="gc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
-              <div><strong>العربية والإنجليزية</strong><span>الجلسات والدورات</span></div>
             </div>
           </div>
         </div>
@@ -189,7 +198,7 @@
             <li>الثقة بالنفس</li>
             <li>القيادة</li>
             <li>المرونة النفسية</li>
-            <li>جلسات أونلاين بالعربية والإنجليزية</li>
+            <li>جلسات فردية أونلاين</li>
           </ul>
           <ul class="ticker-set" aria-hidden="true">
             <li>كوتشينج العلاقات</li>
@@ -201,43 +210,62 @@
             <li>الثقة بالنفس</li>
             <li>القيادة</li>
             <li>المرونة النفسية</li>
-            <li>جلسات أونلاين بالعربية والإنجليزية</li>
+            <li>جلسات فردية أونلاين</li>
           </ul>
         </div>
       </div>
       <section id="services" class="section" aria-labelledby="services-title">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <p class="eyebrow">الخدمات</p>
-            <h2 id="services-title">كوتشينج <em>للّحظات</em> الأهم في حياتك.</h2>
-            <p>سواء كنت تعيد بناء ثقتك بنفسك، أو تتعامل مع علاقاتك، أو تبدأ فصلاً جديداً، نمشي معك خطوة بخطوة. كل جلسة تجمع بين الرحمة وأدوات عملية واضحة لتشعر بأنك مدعوم ومفهوم وجاهز للمضي قدماً. الجلسات والدورات متاحة بالعربية والإنجليزية.</p>
-          </div>
-          <div class="bento" data-stagger="0.08">
-            <article class="tile tile--photo tile--tall">
+        <div class="wrap services">
+          <div class="services-intro reveal">
+            <div class="section-head">
+              <p class="eyebrow">الخدمات</p>
+              <h2 id="services-title">كوتشينج <em>للّحظات</em> الأهم في حياتك.</h2>
+              <p>سواء كنت تعيد بناء ثقتك بنفسك، أو تتعامل مع علاقاتك، أو تبدأ فصلاً جديداً، نمشي معك خطوة بخطوة. كل جلسة تجمع بين الرحمة وأدوات عملية واضحة لتشعر بأنك مدعوم ومفهوم وجاهز للمضي قدماً.</p>
+            </div>
+            <a class="btn " href="#contact"><span>احجز مكالمة وضوح</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <figure class="services-photo">
               <img src="/imgs/IMG-20251108-WA0340.jpg" width="1024" height="683" alt="كوتش يتحدث إلى مجموعة صغيرة في غرفة مضيئة" loading="lazy" />
-              <span class="tag">العقلية الشخصية</span>
-              <h3>اهدأ من الضجيج الداخلي وابنِ ثباتك.</h3>
-              <p>تعلّم كيف تدير التوتر، وتستبدل المعتقدات المحدِّدة، وتعود إلى نفسك بعيداً عن الضغط.</p>
-            </article>
-            <article class="tile tile--navy">
-              <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span>
-              <span class="tag">الغاية والأهداف</span>
-              <h3>اصنع تركيزاً واتجاهاً وزخماً.</h3>
-              <p>نحوّل رؤيتك إلى خطة واضحة ونمشي معك فيها، لتبدو أهدافك قابلة للتحقيق لا مُرهِقة.</p>
-            </article>
-            <article class="tile tile--orange">
-              <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></svg></span>
-              <span class="tag">العلاقات</span>
-              <h3>تواصل بوضوح ورحمة.</h3>
-              <p>قوِّ حضورك في الحب والأسرة والعمل بتعلّم الإنصات والتعبير ووضع الحدود بثقة.</p>
-            </article>
-            <article class="tile tile--photo tile--wide">
-              <img src="/imgs/IMG-20251108-WA0339.jpg" width="1024" height="534" alt="متحدث يخاطب جمهوراً جالساً في ندوة" loading="lazy" />
-              <span class="tag">المرونة النفسية</span>
-              <h3>تعافَ، وأعد ترتيب نفسك، وانهض من جديد.</h3>
-              <p>نساعدك على تجاوز التعثرات بقوة لتثق بنفسك من جديد وتواصل المضي إلى الأمام.</p>
-            </article>
+              <figcaption>جلسات فردية خاصة أونلاين</figcaption>
+            </figure>
           </div>
+          <ol class="svc-list" data-stagger="0.09">
+            <li class="svc">
+              <span class="svc-num" aria-hidden="true">01</span>
+              <div class="svc-body">
+                <span class="tag">العقلية الشخصية</span>
+                <h3>اهدأ من الضجيج الداخلي وابنِ ثباتك.</h3>
+                <p>تعلّم كيف تدير التوتر، وتستبدل المعتقدات المحدِّدة، وتعود إلى نفسك بعيداً عن الضغط.</p>
+              </div>
+              <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
+            </li>
+            <li class="svc">
+              <span class="svc-num" aria-hidden="true">02</span>
+              <div class="svc-body">
+                <span class="tag">الغاية والأهداف</span>
+                <h3>اصنع تركيزاً واتجاهاً وزخماً.</h3>
+                <p>نحوّل رؤيتك إلى خطة واضحة ونمشي معك فيها، لتبدو أهدافك قابلة للتحقيق لا مُرهِقة.</p>
+              </div>
+              <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span>
+            </li>
+            <li class="svc">
+              <span class="svc-num" aria-hidden="true">03</span>
+              <div class="svc-body">
+                <span class="tag">العلاقات</span>
+                <h3>تواصل بوضوح ورحمة.</h3>
+                <p>قوِّ حضورك في الحب والأسرة والعمل بتعلّم الإنصات والتعبير ووضع الحدود بثقة.</p>
+              </div>
+              <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></svg></span>
+            </li>
+            <li class="svc">
+              <span class="svc-num" aria-hidden="true">04</span>
+              <div class="svc-body">
+                <span class="tag">المرونة النفسية</span>
+                <h3>تعافَ، وأعد ترتيب نفسك، وانهض من جديد.</h3>
+                <p>نساعدك على تجاوز التعثرات بقوة لتثق بنفسك من جديد وتواصل المضي إلى الأمام.</p>
+              </div>
+              <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19l6.5-11 4 6.2 2.5-3.7L21 19H3z"/></svg></span>
+            </li>
+          </ol>
         </div>
       </section>
       <section id="topics" class="section section--tint" aria-labelledby="topics-title">
@@ -245,7 +273,7 @@
           <div class="section-head reveal">
             <p class="eyebrow">المجالات</p>
             <h2 id="topics-title">مجالات الكوتشينج التي <em>نساعدك</em> فيها.</h2>
-            <p>من كوتشينج الحياة والعلاقات إلى البرمجة اللغوية العصبية وإدارة التوتر والثقة بالنفس والقيادة، هذه هي المجالات التي يحضرها عملاؤنا إلى جلساتهم. جميع الجلسات أونلاين بالعربية أو الإنجليزية.</p>
+            <p>من كوتشينج الحياة والعلاقات إلى البرمجة اللغوية العصبية وإدارة التوتر والثقة بالنفس والقيادة، هذه هي المجالات التي يحضرها عملاؤنا إلى جلساتهم. جميع الجلسات أونلاين وفردية.</p>
           </div>
           <div class="topic-grid" data-stagger="0.06">
             <article class="topic">
@@ -285,8 +313,8 @@
             </article>
             <article class="topic">
               <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
-              <h3>كوتشينج أونلاين بالعربية والإنجليزية</h3>
-              <p>جلسات فردية افتراضية خاصة مع كوتش يتحدث العربية والإنجليزية، من أي مكان في العالم.</p>
+              <h3>كوتشينج أونلاين فردي</h3>
+              <p>جلسات فردية افتراضية خاصة مع كوتش معتمد، من أي مكان في العالم وبما يناسب جدولك.</p>
             </article>
           </div>
         </div>
@@ -333,14 +361,14 @@
         <div class="wrap coach">
           <figure class="coach-photo reveal">
             <img src="/imgs/IMG-20251108-WA0341.jpg" width="1024" height="682" alt="متحدث يخاطب جمهوراً كاملاً تحت إضاءة المسرح" loading="lazy" />
-            <figcaption><strong>العقلية · الزخم · المعنى</strong><span>الدورات والجلسات بالعربية والإنجليزية</span></figcaption>
+            <figcaption><strong>العقلية · الزخم · المعنى</strong><span>الدورات والجلسات الفردية أونلاين</span></figcaption>
           </figure>
           <div class="coach-copy reveal">
             <p class="eyebrow">مؤسس الأكاديمية</p>
             <h2 id="coach-title">الكوتش <em>Tareq Sweidan</em></h2>
             <p class="lead">يقود الكوتش Tareq Sweidan أكاديمية برينست للكوتشينج بتدريب مهني ونهج يضع العميل أولاً، أخلاقي ودافئ وعملي.</p>
             <p class="lead">حاصل على شهادات في القيادة والكوتشينج الحياتي والبرمجة اللغوية العصبية والتطوير المؤسسي، لمساعدة عملائه على بناء الوضوح والمرونة والتغيير الدائم. الرئيس التنفيذي والمؤسس.</p>
-            <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>الدورات والجلسات متاحة بالعربية والإنجليزية.</p>
+            <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>جلسات فردية خاصة أونلاين من أي مكان.</p>
             <h3>الشهادات والتدريب</h3>
             <p class="sub">شهادات مهنية تدعم العمل على القيادة والعقلية والنمو.</p>
             <ul class="certs">
@@ -412,7 +440,7 @@
               <div class="btn-row">
                 <a class="btn btn--orange" href="https://wa.me/15139994900" target="_blank" rel="noopener noreferrer"><span>راسلنا على واتساب</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                 <a class="btn " href="https://t.me/brainset_coaching_academy" target="_blank" rel="noopener noreferrer"><span>تيليجرام</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-                <a class="btn btn--ghost" href="/#contact" lang="en" hreflang="en">Booking form (English)</a>
+                <a class="btn btn--ghost" href="/#contact">نموذج الحجز</a>
               </div>
             </div>
           </div>
@@ -437,7 +465,6 @@
           <a href="#journey">الرحلة</a>
           <a href="#coach">المؤسس</a>
           <a href="#faq">أسئلة شائعة</a>
-          <a href="/">English version</a>
           </div>
           <div class="footer-col">
             <h4>تواصل</h4>

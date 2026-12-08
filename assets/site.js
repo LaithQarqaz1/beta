@@ -10,6 +10,21 @@ document.documentElement.classList.add("js");
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  // language menu: close on outside click, Escape, or when a language is chosen
+  const langMenu = document.querySelector(".lang-menu");
+  if (langMenu) {
+    document.addEventListener("click", (event) => {
+      if (langMenu.open && !langMenu.contains(event.target)) langMenu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && langMenu.open) {
+        langMenu.open = false;
+        langMenu.querySelector("summary").focus();
+      }
+    });
+    langMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (langMenu.open = false)));
+  }
+
   // staggered children
   document.querySelectorAll("[data-stagger]").forEach((container) => {
     const step = Number(container.dataset.stagger) || 0.08;
