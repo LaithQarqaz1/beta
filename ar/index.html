@@ -112,1625 +112,346 @@
   ]
 }
     </script>
+    <link rel="icon" type="image/png" sizes="48x48" href="/imgs/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/imgs/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#10233f" />
+    <link rel="preload" as="image" href="/imgs/IMG-20251108-WA0338.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Tajawal:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #1d1a17;
-        --muted: #6b6258;
-        --rust: #c15b3a;
-        --rust-dark: #a1462c;
-        --sage: #264243;
-        --sand: #f5efe6;
-        --cream: #fffaf5;
-        --gold: #b88a52;
-        --border: rgba(29, 26, 23, 0.12);
-        --page-bg: radial-gradient(circle at top, #fdf8f2 0%, #f3ebe1 38%, #efe4d8 100%);
-        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-        --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-        color: var(--ink);
-        background: var(--page-bg);
-        line-height: 1.7;
-      }
-
-      img {
-        max-width: 100%;
-        display: block;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      header {
-        min-height: 92vh;
-        padding: clamp(24px, 4vw, 80px);
-        color: #fff;
-        background-image: url("../imgs/IMG-20251108-WA0338.jpg");
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        position: relative;
-        overflow: hidden;
-      }
-
-      header::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(130deg, rgba(20, 20, 16, 0.9), rgba(20, 20, 16, 0.3));
-        z-index: 0;
-      }
-
-      header::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 0 0;
-        height: clamp(120px, 20vw, 200px);
-        background: linear-gradient(180deg, rgba(245, 239, 230, 0) 0%, rgba(245, 239, 230, 0.9) 80%, #f5efe6 100%);
-        z-index: 0;
-      }
-
-      header > * {
-        position: relative;
-        z-index: 1;
-      }
-
-      nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-
-      .brand {
-        font-family: "DM Serif Display", serif;
-        font-size: clamp(1.4rem, 3vw, 2.2rem);
-        letter-spacing: 0.04em;
-      }
-
-      nav ul {
-        list-style: none;
-        display: flex;
-        gap: 18px;
-        margin: 0;
-        padding: 0;
-        flex-wrap: wrap;
-      }
-
-      nav a {
-        text-decoration: none;
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 0.95rem;
-        border-bottom: 1px solid transparent;
-        padding-bottom: 3px;
-        transition: border-color 0.25s;
-      }
-
-      nav a:hover {
-        border-bottom-color: rgba(255, 255, 255, 0.8);
-      }
-
-      .hero {
-        max-width: 680px;
-        margin-top: 48px;
-      }
-
-      .eyebrow {
-        text-transform: uppercase;
-        letter-spacing: 0.35em;
-        font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.85);
-      }
-
-      h1 {
-        font-size: clamp(2rem, 4.8vw, 3.4rem);
-        margin: 16px 0 20px;
-        line-height: 1.15;
-        font-family: "DM Serif Display", serif;
-      }
-
-      .hero p {
-        font-size: 1.1rem;
-        color: #fff;
-        margin-bottom: 28px;
-      }
-
-      .cta-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        align-items: center;
-      }
-
-      .cta {
-        border: none;
-        border-radius: 999px;
-        padding: 12px 26px;
-        font-size: 0.98rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        min-height: 48px;
-        letter-spacing: 0.01em;
-      }
-
-      .cta.primary {
-        background: linear-gradient(120deg, var(--rust), #e38a62);
-        color: #fff;
-        box-shadow: 0 18px 35px rgba(193, 91, 58, 0.35);
-      }
-
-      .cta.secondary {
-        background: rgba(255, 255, 255, 0.15);
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-      }
-
-      .cta:hover {
-        transform: translateY(-3px);
-      }
-
-      .cta:focus-visible {
-        outline: 2px solid rgba(255, 255, 255, 0.85);
-        outline-offset: 4px;
-      }
-
-      .hero-trust {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        margin-top: 28px;
-      }
-
-      .hero-trust span {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        padding: 8px 14px;
-        border-radius: 999px;
-        font-size: 0.85rem;
-      }
-
-      main {
-        display: flex;
-        flex-direction: column;
-        gap: clamp(80px, 9vw, 140px);
-      }
-
-      main section {
-        --section-bg: var(--cream);
-        --wave-height: clamp(22px, 3.2vw, 36px);
-        --edge-fade-height: clamp(34px, 5vw, 56px);
-        padding: clamp(36px, 6vw, 90px) clamp(18px, 6vw, 90px);
-        position: relative;
-        background: linear-gradient(
-          180deg,
-          var(--section-bg) 0%,
-          var(--section-bg) calc(100% - var(--edge-fade-height)),
-          rgba(255, 255, 255, 0) 100%
-        );
-        border-radius: 0 0 36px 36px;
-        border: 0;
-        box-shadow: 0 22px 52px rgba(29, 26, 23, 0.06);
-        overflow: hidden;
-        isolation: isolate;
-        -webkit-mask-image: linear-gradient(
-          180deg,
-          #000 0%,
-          #000 calc(100% - var(--edge-fade-height)),
-          transparent 100%
-        );
-        mask-image: linear-gradient(
-          180deg,
-          #000 0%,
-          #000 calc(100% - var(--edge-fade-height)),
-          transparent 100%
-        );
-      }
-
-      main section:first-of-type {
-        border-radius: 36px;
-      }
-
-      main section > * {
-        position: relative;
-        z-index: 1;
-      }
-
-      main section:not(:first-of-type)::before {
-        content: "";
-        position: absolute;
-        left: -1px;
-        right: -1px;
-        top: -1px;
-        height: calc(var(--wave-height) + 2px);
-        background: var(--page-bg);
-        background-attachment: fixed;
-        background-position: center top;
-        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C120,32 240,32 360,64 C480,96 600,96 720,64 C840,32 960,32 1080,64 C1200,96 1320,96 1440,64 V0 H0 Z' fill='white'/%3E%3C/svg%3E");
-        -webkit-mask-repeat: no-repeat;
-        -webkit-mask-size: 100% 100%;
-        -webkit-mask-position: center top;
-        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C120,32 240,32 360,64 C480,96 600,96 720,64 C840,32 960,32 1080,64 C1200,96 1320,96 1440,64 V0 H0 Z' fill='white'/%3E%3C/svg%3E");
-        mask-repeat: no-repeat;
-        mask-size: 100% 100%;
-        mask-position: center top;
-        z-index: 0;
-        pointer-events: none;
-      }
-
-      .soft-panel {
-        --section-bg: var(--cream);
-        border-radius: inherit;
-        box-shadow: 0 25px 60px rgba(29, 26, 23, 0.08);
-        border: 0;
-      }
-
-
-      .section-header h2 {
-        margin: 0;
-        font-size: clamp(2rem, 4vw, 3rem);
-        font-family: "DM Serif Display", serif;
-      }
-
-      .section-header p {
-        color: var(--muted);
-        max-width: 680px;
-        margin-top: 12px;
-        font-size: 1.05rem;
-      }
-
-      .card-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: clamp(18px, 3vw, 32px);
-        margin-top: clamp(24px, 4vw, 42px);
-      }
-
-      .service-card {
-        background: #fff;
-        border-radius: 28px;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        box-shadow: 0 20px 40px rgba(29, 26, 23, 0.08);
-        display: flex;
-        flex-direction: column;
-      }
-
-      .service-card img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-      }
-
-      .service-card .content {
-        padding: 24px;
-      }
-
-      .label {
-        display: inline-flex;
-        padding: 6px 16px;
-        border-radius: 999px;
-        background: rgba(193, 91, 58, 0.12);
-        color: var(--rust-dark);
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-      }
-
-      .service-card h3 {
-        margin: 14px 0 10px;
-        font-size: 1.25rem;
-      }
-
-      .service-card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .service-card,
-      .testimonial-card,
-      .cred-card,
-      .ceo-card,
-      .faq-card,
-      .book-card,
-      .video-card,
-      .contact {
-        transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        .service-card:hover,
-        .testimonial-card:hover,
-        .cred-card:hover,
-        .ceo-card:hover,
-        .faq-card:hover,
-        .book-card:hover,
-        .video-card:hover,
-        .contact:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 30px 55px rgba(29, 26, 23, 0.12);
-        }
-      }
-
-      .book-section {
-        display: block;
-      }
-
-      .book-card {
-        background: linear-gradient(150deg, #fbf2e7, #f0e0cd);
-        border-radius: 36px;
-        padding: clamp(24px, 5vw, 42px);
-        border: 1px solid rgba(184, 138, 82, 0.35);
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 25px 50px rgba(29, 26, 23, 0.12);
-      }
-
-      .book-card::before {
-        content: "";
-        position: absolute;
-        width: 320px;
-        height: 320px;
-        right: -120px;
-        top: 20px;
-        background: radial-gradient(circle, rgba(193, 91, 58, 0.18), rgba(193, 91, 58, 0));
-        border-radius: 50%;
-        z-index: 0;
-      }
-
-      .book-card::after {
-        content: "";
-        position: absolute;
-        inset: 18px;
-        border: 1px solid rgba(184, 138, 82, 0.3);
-        border-radius: 24px;
-        pointer-events: none;
-      }
-
-      .book-card-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: clamp(18px, 4vw, 36px);
-        align-items: center;
-        position: relative;
-        z-index: 1;
-      }
-
-      .book-cover-link {
-        justify-self: center;
-        background: #fff;
-        border-radius: 24px;
-        padding: 18px 20px;
-        border: 1px solid var(--border);
-        box-shadow: 0 22px 45px rgba(29, 26, 23, 0.2);
-        transform: rotate(-1.5deg);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .book-cover-link:hover {
-        transform: rotate(0deg) translateY(-4px);
-        box-shadow: 0 28px 55px rgba(29, 26, 23, 0.22);
-      }
-
-      .book-cover-img {
-        width: min(320px, 70vw);
-        height: auto;
-        display: block;
-      }
-
-      .book-details ul {
-        margin: 20px 0 0;
-        padding-left: 18px;
-        color: var(--muted);
-      }
-
-      .video-card {
-        background: #11100e;
-        border-radius: 28px;
-        padding: 18px;
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 24px 50px rgba(17, 16, 14, 0.2);
-        display: grid;
-        gap: 16px;
-      }
-
-      .welcome-video {
-        width: 100%;
-        border-radius: 20px;
-        background: #fff;
-        display: block;
-      }
-
-      .welcome-logo {
-        width: min(420px, 78vw);
-        max-width: 100%;
-        justify-self: center;
-        border: 5px solid #fff;
-        border-radius: 24px;
-      }
-
-      .video-card h3 {
-        margin: 0 0 6px;
-        font-size: 1.4rem;
-      }
-
-      .video-card p {
-        margin: 0;
-        color: rgba(255, 255, 255, 0.8);
-      }
-
-      .timeline {
-        display: grid;
-        gap: 18px;
-        margin-top: 26px;
-      }
-
-      .timeline-step {
-        padding: 20px 22px;
-        border-radius: 20px;
-        background: #fff;
-        border: 1px solid var(--border);
-        font-weight: 600;
-      }
-
-      .testimonials {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 22px;
-        margin-top: 32px;
-      }
-
-      .testimonial-card {
-        background: #fff;
-        border-radius: 24px;
-        padding: 20px;
-        border: 1px solid var(--border);
-        box-shadow: 0 20px 40px rgba(29, 26, 23, 0.08);
-      }
-
-      .testimonial-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
-      }
-
-      .testimonial-avatar {
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        background: linear-gradient(140deg, var(--rust), #f0b38a);
-        color: #fff;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-      }
-
-      .testimonial-card h3 {
-        margin: 0;
-        font-size: 1.05rem;
-      }
-
-      .testimonial-card p {
-        margin: 0 0 8px;
-      }
-
-      .testimonial-card span {
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .ceo-section {
-        --section-bg: #fdf7f0;
-      }
-
-      .ceo-grid {
-        display: grid;
-        gap: clamp(22px, 3vw, 36px);
-        margin-top: 28px;
-        align-items: start;
-      }
-
-      .ceo-card {
-        position: relative;
-        background: linear-gradient(180deg, #ffffff, #fdf7f0);
-        border-radius: 28px;
-        padding: clamp(22px, 4vw, 34px);
-        border: 1px solid rgba(29, 26, 23, 0.1);
-        box-shadow: 0 28px 55px rgba(29, 26, 23, 0.12);
-        overflow: hidden;
-      }
-
-      .ceo-card::after {
-        content: "";
-        position: absolute;
-        inset: 16px;
-        border: 1px solid rgba(184, 138, 82, 0.18);
-        border-radius: 20px;
-        pointer-events: none;
-      }
-
-      .ceo-card .label {
-        background: rgba(193, 91, 58, 0.12);
-        color: var(--rust-dark);
-      }
-
-      .ceo-card h3 {
-        margin: 14px 0 6px;
-        font-size: 1.55rem;
-      }
-
-      .ceo-card .role {
-        margin: 0 0 14px;
-        color: var(--muted);
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        font-size: 0.95rem;
-      }
-
-      .ceo-card > p {
-        margin: 0 0 6px;
-        color: var(--muted);
-      }
-
-      .ceo-credentials-panel {
-        display: grid;
-        gap: 18px;
-      }
-
-      .ceo-credentials-panel h3 {
-        margin: 0 0 6px;
-        font-size: 1.35rem;
-      }
-
-      .ceo-credentials-panel p {
-        margin: 0 0 16px;
-        color: var(--muted);
-      }
-
-      .author-card {
-        margin-top: 18px;
-        padding: 18px 20px;
-        border-radius: 20px;
-        background: linear-gradient(140deg, rgba(253, 243, 232, 0.9), rgba(248, 234, 216, 0.95));
-        border: 1px solid rgba(184, 138, 82, 0.35);
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-      }
-
-      .author-card .label {
-        background: rgba(184, 138, 82, 0.16);
-        color: var(--rust-dark);
-      }
-
-      .author-card p {
-        margin: 8px 0 12px;
-        font-weight: 600;
-      }
-
-      .author-card .cta {
-        padding: 10px 18px;
-        font-size: 0.9rem;
-        background: #fff;
-        color: var(--ink);
-        border: 1px solid rgba(29, 26, 23, 0.2);
-      }
-
-      .book-mini {
-        --section-bg: #fdf7f0;
-      }
-
-      .book-mini .cta.book-buy {
-        background: #fff;
-        color: var(--ink);
-        border: 1px solid rgba(29, 26, 23, 0.2);
-        box-shadow: 0 18px 35px rgba(29, 26, 23, 0.12);
-      }
-
-      .language-note {
-        margin-top: 16px;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .credibility-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
-        margin-top: 18px;
-      }
-
-      .cred-card {
-        background: #fff;
-        border-radius: 18px;
-        padding: 16px 18px;
-        border: 1px solid var(--border);
-        box-shadow: 0 18px 40px rgba(29, 26, 23, 0.08);
-        display: grid;
-        align-content: center;
-        min-height: 90px;
-      }
-
-      .cred-card p {
-        margin: 0;
-        font-weight: 600;
-        font-size: 0.95rem;
-      }
-
-      .cred-card span {
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .faq-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 18px;
-        margin-top: 24px;
-      }
-
-      .faq-card {
-        background: #fff;
-        border-radius: 20px;
-        padding: 20px 22px;
-        border: 1px solid var(--border);
-      }
-
-      .faq-card h3 {
-        margin: 0 0 10px;
-        font-size: 1.05rem;
-      }
-
-      .faq-card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .contact {
-        background: #fff;
-        border-radius: 36px;
-        padding: clamp(28px, 5vw, 60px);
-        box-shadow: 0 35px 70px rgba(29, 26, 23, 0.12);
-      }
-
-      .contact form {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 16px;
-        margin-top: 24px;
-      }
-
-      .contact form button {
-        grid-column: 1 / -1;
-        justify-self: start;
-      }
-
-      .contact-note {
-        margin-top: 14px;
-        font-size: 0.9rem;
-        color: var(--muted);
-      }
-
-      .sms-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 6px 14px 6px 10px;
-        border-radius: 999px;
-        background: linear-gradient(120deg, rgba(193, 91, 58, 0.16), rgba(227, 138, 98, 0.22));
-        border: 1px solid rgba(193, 91, 58, 0.28);
-        color: var(--rust-dark);
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        box-shadow: 0 10px 20px rgba(193, 91, 58, 0.16);
-        position: relative;
-        transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
-        margin-left: 6px;
-        font-size: 0.9rem;
-      }
-
-      .sms-link::before {
-        content: "";
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #c15b3a 0%, #9e3f27 70%);
-        box-shadow: 0 0 0 3px rgba(193, 91, 58, 0.2);
-        flex: 0 0 9px;
-      }
-
-      .sms-link::after {
-        content: "";
-        position: absolute;
-        left: 10px;
-        bottom: -6px;
-        width: 12px;
-        height: 12px;
-        background: rgba(243, 213, 199, 0.65);
-        border-left: 1px solid rgba(193, 91, 58, 0.2);
-        border-bottom: 1px solid rgba(193, 91, 58, 0.2);
-        transform: rotate(45deg);
-      }
-
-      .sms-link:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 16px 30px rgba(193, 91, 58, 0.22);
-      }
-
-      input,
-      textarea,
-      select {
-        width: 100%;
-        border-radius: 16px;
-        border: 1px solid var(--border);
-        padding: 14px 16px;
-        font-family: inherit;
-        font-size: 1rem;
-        background: #fdfbf8;
-      }
-
-      input:focus-visible,
-      textarea:focus-visible,
-      select:focus-visible {
-        outline: 2px solid rgba(193, 91, 58, 0.35);
-        outline-offset: 2px;
-      }
-
-      textarea {
-        min-height: 130px;
-        grid-column: 1 / -1;
-        resize: vertical;
-      }
-
-      .form-status {
-        grid-column: 1 / -1;
-        margin: 4px 0 0;
-        font-size: 0.95rem;
-        color: var(--muted);
-      }
-
-      .form-status.is-error {
-        color: #b1422a;
-      }
-
-      .turnstile-wrap {
-        grid-column: 1 / -1;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        align-items: flex-start;
-      }
-
-      .turnstile-note {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.86rem;
-      }
-
-      .hp-field {
-        position: absolute;
-        left: -9999px;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-      }
-
-      body.modal-open {
-        overflow: hidden;
-      }
-
-      .status-modal {
-        position: fixed;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 18px;
-        background: rgba(29, 26, 23, 0.45);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.25s var(--ease-out);
-        z-index: 2000;
-        --status-accent: var(--sage);
-        --status-soft: rgba(38, 66, 67, 0.22);
-      }
-
-      .status-modal.is-error {
-        --status-accent: #b1422a;
-        --status-soft: rgba(177, 66, 42, 0.22);
-      }
-
-      .status-modal.is-visible {
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .status-dialog {
-        width: min(92vw, 420px);
-        background: #fff;
-        border-radius: 28px;
-        padding: 28px 24px 22px;
-        text-align: center;
-        border: 1px solid var(--border);
-        box-shadow: 0 35px 80px rgba(29, 26, 23, 0.18);
-        transform: translateY(10px) scale(0.96);
-        opacity: 0;
-      }
-
-      .status-modal.is-visible .status-dialog {
-        animation: modal-pop 0.35s var(--ease-out) forwards;
-      }
-
-      .status-icon {
-        width: 90px;
-        height: 90px;
-        margin: 0 auto 16px;
-        position: relative;
-      }
-
-      .status-svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        fill: none;
-        stroke: var(--status-accent);
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 4;
-        opacity: 0;
-      }
-
-      .status-spin {
-        stroke: var(--status-soft);
-        opacity: 0;
-      }
-
-      .status-spin .status-spin-circle {
-        stroke-dasharray: 6 10;
-      }
-
-      .status-modal.is-visible .status-spin {
-        animation: spin-dash 0.8s linear forwards;
-      }
-
-      .status-modal.is-success.is-visible .status-success,
-      .status-modal.is-error.is-visible .status-error {
-        opacity: 1;
-      }
-
-      .status-circle {
-        stroke-dasharray: 152;
-        stroke-dashoffset: 152;
-        transform: rotate(-90deg);
-        transform-origin: 50% 50%;
-      }
-
-      .status-check {
-        stroke-dasharray: 60;
-        stroke-dashoffset: 60;
-        opacity: 0;
-      }
-
-      .status-cross {
-        stroke-dasharray: 60;
-        stroke-dashoffset: 60;
-        opacity: 0;
-      }
-
-      .status-modal.is-success.is-visible .status-success .status-circle,
-      .status-modal.is-error.is-visible .status-error .status-circle {
-        animation: draw-circle 0.55s var(--ease-out) 0.05s forwards;
-      }
-
-      .status-modal.is-success.is-visible .status-check {
-        animation: draw-check 0.45s var(--ease-out) 0.35s forwards;
-      }
-
-      .status-modal.is-error.is-visible .status-cross.line-1 {
-        animation: draw-cross 0.38s var(--ease-out) 0.3s forwards;
-      }
-
-      .status-modal.is-error.is-visible .status-cross.line-2 {
-        animation: draw-cross 0.38s var(--ease-out) 0.4s forwards;
-      }
-
-      .status-title {
-        margin: 0 0 6px;
-        font-size: 1.35rem;
-        font-family: "DM Serif Display", serif;
-        color: var(--ink);
-      }
-
-      .status-message {
-        margin: 0 0 18px;
-        color: var(--muted);
-        font-size: 0.98rem;
-      }
-
-      .status-close {
-        min-width: 160px;
-      }
-
-      @keyframes modal-pop {
-        0% {
-          transform: translateY(14px) scale(0.95);
-          opacity: 0;
-        }
-        100% {
-          transform: translateY(0) scale(1);
-          opacity: 1;
-        }
-      }
-
-      @keyframes spin-dash {
-        0% {
-          opacity: 0;
-          transform: rotate(0deg);
-        }
-        20% {
-          opacity: 1;
-        }
-        100% {
-          opacity: 0;
-          transform: rotate(300deg);
-        }
-      }
-
-      @keyframes draw-circle {
-        0% {
-          opacity: 0;
-          stroke-dashoffset: 152;
-        }
-        100% {
-          opacity: 1;
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes draw-check {
-        0% {
-          opacity: 0;
-          stroke-dashoffset: 60;
-        }
-        100% {
-          opacity: 1;
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes draw-cross {
-        0% {
-          opacity: 0;
-          stroke-dashoffset: 60;
-        }
-        100% {
-          opacity: 1;
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .status-modal.is-visible .status-dialog,
-        .status-modal.is-visible .status-spin,
-        .status-modal.is-visible .status-circle,
-        .status-modal.is-visible .status-check,
-        .status-modal.is-visible .status-cross {
-          animation: none !important;
-          opacity: 1;
-          stroke-dashoffset: 0;
-          transform: none;
-        }
-      }
-
-      .site-footer {
-        padding: 36px 18px 70px;
-        color: var(--muted);
-        font-size: 0.95rem;
-        background: linear-gradient(180deg, rgba(255, 250, 245, 0.92), rgba(245, 239, 230, 0.98));
-        border-top: 1px solid var(--border);
-      }
-
-      .footer-inner {
-        max-width: 1100px;
-        margin: 0 auto;
-        display: grid;
-        gap: 18px;
-        align-items: center;
-      }
-
-      .footer-title {
-        font-family: "DM Serif Display", serif;
-        font-size: 1.5rem;
-        color: var(--ink);
-        letter-spacing: 0.02em;
-      }
-
-      .footer-meta {
-        margin: 8px 0 0;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .footer-contact {
-        display: grid;
-        gap: 8px;
-        justify-items: start;
-      }
-
-      .footer-label {
-        text-transform: uppercase;
-        letter-spacing: 0.25em;
-        font-size: 0.7rem;
-        color: var(--muted);
-      }
-
-      .footer-contact a {
-        color: var(--rust-dark);
-        font-weight: 600;
-      }
-
-      .footer-contact a:hover {
-        color: var(--rust);
-      }
-
-      .footer-location {
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .mobile-cta {
-        display: none;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-
-      .js .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-        transition-delay: var(--delay, 0s);
-        will-change: transform, opacity;
-      }
-
-      .js .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .reveal.delay-1 {
-        --delay: 0.1s;
-      }
-
-      .reveal.delay-2 {
-        --delay: 0.2s;
-      }
-
-      .reveal.delay-3 {
-        --delay: 0.3s;
-      }
-
-      @media (min-width: 1200px) {
-        .card-grid {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-      }
-
-      @media (min-width: 960px) {
-        .book-card-grid {
-          grid-template-columns: 1.4fr 1fr;
-        }
-
-        .ceo-grid {
-          grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-          align-items: start;
-        }
-      }
-
-      @media (max-width: 900px) {
-        header {
-          min-height: auto;
-        }
-
-        .cta {
-          flex: 1 1 200px;
-        }
-      }
-
-      @media (max-width: 700px) {
-        nav {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        nav ul {
-          width: 100%;
-          gap: 12px;
-        }
-
-        .hero {
-          margin-top: 24px;
-        }
-
-        .hero-trust {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .testimonial-card {
-          padding: 18px;
-        }
-
-        .footer-inner {
-          text-align: center;
-          justify-items: center;
-        }
-
-        .footer-contact {
-          justify-items: center;
-        }
-      }
-
-      .ceo-grid .credibility-grid {
-        margin-top: 12px;
-      }
-
-      @media (max-width: 520px) {
-        main section {
-          --wave-height: 22px;
-          --edge-fade-height: 22px;
-          padding: 32px 18px;
-          border-radius: 0 0 28px 28px;
-        }
-
-        main section:first-of-type {
-          border-radius: 28px;
-        }
-
-        header {
-          padding: 24px 18px 70px;
-          border-bottom-left-radius: 32px;
-          border-bottom-right-radius: 32px;
-        }
-
-        nav ul {
-          flex-direction: row;
-          flex-wrap: wrap;
-          justify-content: center;
-        }
-
-        .hero h1 {
-          font-size: clamp(2rem, 8.8vw, 2.8rem);
-        }
-
-        .hero p {
-          font-size: 1rem;
-        }
-
-        .cta-group {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .cta {
-          width: auto;
-          padding: 10px 18px;
-          font-size: 0.9rem;
-          border-radius: 22px;
-          flex: 0 0 auto;
-          min-height: 44px;
-        }
-
-        .service-card img {
-          height: 190px;
-        }
-
-        .credibility-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .ceo-card {
-          padding: 20px;
-        }
-
-        .mobile-cta {
-          position: fixed;
-          bottom: 16px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: min(84vw, 300px);
-          z-index: 5;
-          box-shadow: 0 12px 30px rgba(29, 26, 23, 0.25);
-          display: inline-flex;
-        }
-
-        .contact form button {
-          width: 100%;
-          justify-self: stretch;
-        }
-      }
-
-      @media (min-width: 900px) {
-        .footer-inner {
-          grid-template-columns: 1.4fr 0.8fr;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .js .reveal {
-          opacity: 1;
-          transform: none;
-          transition: none;
-        }
-
-        .service-card,
-        .testimonial-card,
-        .cred-card,
-        .ceo-card,
-        .faq-card,
-        .book-card,
-        .video-card,
-        .contact,
-        .cta {
-          transition: none;
-        }
-      }
-    
-      html[dir="rtl"] body,
-      html[dir="rtl"] input,
-      html[dir="rtl"] select,
-      html[dir="rtl"] textarea,
-      html[dir="rtl"] button {
-        font-family: "Tajawal", "Plus Jakarta Sans", "Segoe UI", Tahoma, sans-serif;
-      }
-
-      html[dir="rtl"] h1,
-      html[dir="rtl"] h2,
-      html[dir="rtl"] h3 {
-        font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
-        font-weight: 800;
-        line-height: 1.35;
-      }
-
-      html[dir="rtl"] .brand {
-        font-family: "DM Serif Display", serif;
-        direction: ltr;
-      }
-
-      html[dir="rtl"] * {
-        letter-spacing: 0 !important;
-        text-transform: none !important;
-      }
-
-      html[dir="rtl"] header::before {
-        background: linear-gradient(230deg, rgba(20, 20, 16, 0.9), rgba(20, 20, 16, 0.3));
-      }
-
-      html[dir="rtl"] .eyebrow {
-        font-size: 0.95rem;
-      }
-
-      html[dir="rtl"] .ltr {
-        direction: ltr;
-        unicode-bidi: embed;
-        display: inline-block;
-      }
-
-      .contact-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 22px;
-      }
-
-      .contact-actions .cta {
-        text-decoration: none;
-      }
-    </style>
+    <link rel="stylesheet" href="/assets/site.css?v=20261209" />
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">Brainset Coaching Academy</div>
-        <ul>
+    <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="site-header">
+      <nav class="nav-pill" aria-label="التنقل الرئيسي">
+        <a class="brand" href="/ar/" aria-label="Brainset Coaching Academy">
+          <img class="brand-mark" src="/imgs/brainset-mark.png" alt="" width="42" height="42" />
+          <span class="brand-text"><strong>Brainset</strong><span>Coaching Academy</span></span>
+        </a>
+        <ul class="nav-links">
           <li><a href="#services">الخدمات</a></li>
-          <li><a href="#topics">مجالات الكوتشينج</a></li>
+          <li><a href="#topics">المجالات</a></li>
           <li><a href="#journey">الرحلة</a></li>
+          <li><a href="#coach">المؤسس</a></li>
           <li><a href="#faq">أسئلة شائعة</a></li>
-          <li><a href="#contact">تواصل معنا</a></li>
-          <li><a href="/" lang="en" hreflang="en">English</a></li>
         </ul>
+        <a class="lang-switch" href="/" lang="en" hreflang="en">English</a>
+        <a class="btn btn--sm" href="#contact"><span>ابدأ من هنا</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </nav>
-
-      <div class="hero">
-        <p class="eyebrow">العقلية · الزخم · المعنى</p>
-        <h1>ابنِ عقلية هادئة وواثقة ترافقك في كل مواسم حياتك.</h1>
-        <p>
-          إذا كنت تحمل الضغط وحدك بصمت، فأنت لست وحدك. هذه مساحة هادئة وثابتة للتغيير الحقيقي:
-          نساعدك على تهدئة الضجيج الداخلي، وعلى الصدق مع نفسك بأمان، وعلى اتخاذ خطوات واعية تقوّي
-          علاقاتك وسلامك الداخلي. جلسات كوتشينج أونلاين بالعربية والإنجليزية.
-        </p>
-        <div class="cta-group">
-          <a class="cta primary" href="#contact">احجز مكالمة وضوح</a>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="chip rise"><span class="dot" aria-hidden="true"></span>جلسات أونلاين · بالعربية والإنجليزية</p>
+            <h1 id="hero-title" class="rise" style="--d:.1s">ابنِ عقلية <em>هادئة وواثقة</em> ترافقك في كل مواسم حياتك.</h1>
+            <p class="hero-lead rise" style="--d:.2s">إذا كنت تحمل الضغط وحدك بصمت، فأنت لست وحدك. هذه مساحة هادئة وثابتة للتغيير الحقيقي: نساعدك على تهدئة الضجيج الداخلي، وعلى الصدق مع نفسك بأمان، وعلى اتخاذ خطوات واعية تقوّي علاقاتك وسلامك الداخلي. جلسات كوتشينج أونلاين بالعربية والإنجليزية.</p>
+            <div class="hero-cta rise" style="--d:.3s">
+              <a class="btn " href="#contact"><span>احجز مكالمة وضوح</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+              <a class="link-arrow" href="#journey">اعرف كيف نعمل</a>
+            </div>
+            <ul class="checks rise" style="--d:.4s">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>إرشاد آمن بلا أحكام</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>خطط عمل مخصصة</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>تقدّم تشعر به</li>
+            </ul>
+          </div>
+          <div class="hero-visual rise" style="--d:.25s">
+            <div class="arch">
+              <img src="/imgs/IMG-20251108-WA0338.jpg" width="1024" height="683" alt="كوتش مبتسم خلال جلسة كوتشينج فردية في غرفة هادئة ومضيئة" fetchpriority="high" />
+            </div>
+            <div class="glass-card gc-a">
+              <span class="gc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><strong>نرد عادةً خلال 12 ساعة</strong><span>مكالمة الوضوح الأولى خلال أيام قليلة</span></div>
+            </div>
+            <div class="glass-card gc-b">
+              <span class="gc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+              <div><strong>العربية والإنجليزية</strong><span>الجلسات والدورات</span></div>
+            </div>
+          </div>
         </div>
-        <div class="hero-trust">
-          <span>إرشاد آمن بلا أحكام</span>
-          <span>خطط عمل مخصصة</span>
-          <span>تقدّم تشعر به</span>
+      </section>
+
+      <div class="ticker" aria-label="مجالات الكوتشينج">
+        <div class="ticker-track">
+          <ul class="ticker-set">
+            <li>كوتشينج العلاقات</li>
+            <li>كوتش حياة</li>
+            <li>البرمجة اللغوية العصبية NLP</li>
+            <li>التنويم الإيحائي</li>
+            <li>العقل الباطن</li>
+            <li>إدارة التوتر والقلق</li>
+            <li>الثقة بالنفس</li>
+            <li>القيادة</li>
+            <li>المرونة النفسية</li>
+            <li>جلسات أونلاين بالعربية والإنجليزية</li>
+          </ul>
+          <ul class="ticker-set" aria-hidden="true">
+            <li>كوتشينج العلاقات</li>
+            <li>كوتش حياة</li>
+            <li>البرمجة اللغوية العصبية NLP</li>
+            <li>التنويم الإيحائي</li>
+            <li>العقل الباطن</li>
+            <li>إدارة التوتر والقلق</li>
+            <li>الثقة بالنفس</li>
+            <li>القيادة</li>
+            <li>المرونة النفسية</li>
+            <li>جلسات أونلاين بالعربية والإنجليزية</li>
+          </ul>
         </div>
       </div>
-    </header>
-
-    <main>
-      <section id="services" class="soft-panel">
-        <div class="section-header">
-          <h2>كوتشينج للّحظات الأهم في حياتك.</h2>
-          <p>
-            سواء كنت تعيد بناء ثقتك بنفسك، أو تتعامل مع علاقاتك، أو تبدأ فصلاً جديداً، نمشي معك
-            خطوة بخطوة. كل جلسة تجمع بين الرحمة وأدوات عملية واضحة لتشعر بأنك مدعوم ومفهوم وجاهز
-            للمضي قدماً. الجلسات والدورات متاحة بالعربية والإنجليزية.
-          </p>
-        </div>
-        <div class="card-grid">
-          <article class="service-card">
-            <img src="../imgs/IMG-20251108-WA0339.jpg" alt="جلسة كوتشينج حياة فردية" />
-            <div class="content">
-              <span class="label">العقلية الشخصية</span>
+      <section id="services" class="section" aria-labelledby="services-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">الخدمات</p>
+            <h2 id="services-title">كوتشينج <em>للّحظات</em> الأهم في حياتك.</h2>
+            <p>سواء كنت تعيد بناء ثقتك بنفسك، أو تتعامل مع علاقاتك، أو تبدأ فصلاً جديداً، نمشي معك خطوة بخطوة. كل جلسة تجمع بين الرحمة وأدوات عملية واضحة لتشعر بأنك مدعوم ومفهوم وجاهز للمضي قدماً. الجلسات والدورات متاحة بالعربية والإنجليزية.</p>
+          </div>
+          <div class="bento" data-stagger="0.08">
+            <article class="tile tile--photo tile--tall">
+              <img src="/imgs/IMG-20251108-WA0340.jpg" width="1024" height="683" alt="كوتش يتحدث إلى مجموعة صغيرة في غرفة مضيئة" loading="lazy" />
+              <span class="tag">العقلية الشخصية</span>
               <h3>اهدأ من الضجيج الداخلي وابنِ ثباتك.</h3>
-              <p>
-                تعلّم كيف تدير التوتر، وتستبدل المعتقدات المحدِّدة، وتعود إلى نفسك بعيداً عن الضغط.
-              </p>
-            </div>
-          </article>
-          <article class="service-card">
-            <img src="../imgs/IMG-20251108-WA0340.jpg" alt="امرأة تكتب أهدافها في جلسة تحديد الأهداف" />
-            <div class="content">
-              <span class="label">الغاية والأهداف</span>
+              <p>تعلّم كيف تدير التوتر، وتستبدل المعتقدات المحدِّدة، وتعود إلى نفسك بعيداً عن الضغط.</p>
+            </article>
+            <article class="tile tile--navy">
+              <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span>
+              <span class="tag">الغاية والأهداف</span>
               <h3>اصنع تركيزاً واتجاهاً وزخماً.</h3>
-              <p>
-                نحوّل رؤيتك إلى خطة واضحة ونمشي معك فيها، لتبدو أهدافك قابلة للتحقيق لا مُرهِقة.
-              </p>
-            </div>
-          </article>
-          <article class="service-card">
-            <img src="../imgs/IMG-20251108-WA0341.jpg" alt="شخصان يتحدثان، كوتشينج العلاقات والتواصل" />
-            <div class="content">
-              <span class="label">العلاقات</span>
+              <p>نحوّل رؤيتك إلى خطة واضحة ونمشي معك فيها، لتبدو أهدافك قابلة للتحقيق لا مُرهِقة.</p>
+            </article>
+            <article class="tile tile--orange">
+              <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></svg></span>
+              <span class="tag">العلاقات</span>
               <h3>تواصل بوضوح ورحمة.</h3>
-              <p>
-                قوِّ حضورك في الحب والأسرة والعمل بتعلّم الإنصات والتعبير ووضع الحدود بثقة.
-              </p>
-            </div>
-          </article>
-          <article class="service-card">
-            <img src="../imgs/IMG-20251108-WA0338.jpg" alt="جلسة كوتشينج للمرونة النفسية والعقلية" />
-            <div class="content">
-              <span class="label">المرونة النفسية</span>
+              <p>قوِّ حضورك في الحب والأسرة والعمل بتعلّم الإنصات والتعبير ووضع الحدود بثقة.</p>
+            </article>
+            <article class="tile tile--photo tile--wide">
+              <img src="/imgs/IMG-20251108-WA0339.jpg" width="1024" height="534" alt="متحدث يخاطب جمهوراً جالساً في ندوة" loading="lazy" />
+              <span class="tag">المرونة النفسية</span>
               <h3>تعافَ، وأعد ترتيب نفسك، وانهض من جديد.</h3>
-              <p>
-                نساعدك على تجاوز التعثرات بقوة لتثق بنفسك من جديد وتواصل المضي إلى الأمام.
-              </p>
+              <p>نساعدك على تجاوز التعثرات بقوة لتثق بنفسك من جديد وتواصل المضي إلى الأمام.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="topics" class="section section--tint" aria-labelledby="topics-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">المجالات</p>
+            <h2 id="topics-title">مجالات الكوتشينج التي <em>نساعدك</em> فيها.</h2>
+            <p>من كوتشينج الحياة والعلاقات إلى البرمجة اللغوية العصبية وإدارة التوتر والثقة بالنفس والقيادة، هذه هي المجالات التي يحضرها عملاؤنا إلى جلساتهم. جميع الجلسات أونلاين بالعربية أو الإنجليزية.</p>
+          </div>
+          <div class="topic-grid" data-stagger="0.06">
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span>
+              <h3>كوتشينج العلاقات والأزواج</h3>
+              <p>مهارات التواصل والإنصات، وضع الحدود الصحية، إعادة بناء الثقة، الانسجام الأسري، دعم العلاقة الزوجية، وإدارة الخلافات باحترام.</p>
+            </article>
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h6"/></svg></span>
+              <h3>التوتر والقلق والتوازن العاطفي</h3>
+              <p>إدارة التوتر، التفكير الزائد، تهدئة الضجيج الداخلي، تنظيم المشاعر، التعافي من الإرهاق، ودعم كوتشينج للقلق ببناء عادات يومية ثابتة.</p>
+            </article>
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></span>
+              <h3>الثقة بالنفس وتقدير الذات</h3>
+              <p>استبدال المعتقدات المحدِّدة، بناء قيمة الذات، التعبير عن رأيك دون شعور بالذنب، وتعزيز الوعي الذاتي وعقلية واثقة وهادئة.</p>
+            </article>
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V16h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
+              <h3>البرمجة اللغوية العصبية (NLP) والعقل الباطن</h3>
+              <p>أدوات NLP، تقنيات مستلهمة من التنويم الإيحائي، تغيير العادات، والعمل على العقل الباطن كما في كتاب Mastering Your Subconscious.</p>
+            </article>
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
+              <h3>الأهداف والغاية والدافعية</h3>
+              <p>تحديد الأهداف، اكتشاف الغاية والاتجاه، الدافعية والمساءلة، الإنتاجية، وضوح المسار المهني، والانتقال إلى مرحلة جديدة من الحياة.</p>
+            </article>
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span>
+              <h3>كوتشينج القيادة والتنفيذيين</h3>
+              <p>القيادة الشخصية، الكوتشينج التنفيذي، التواصل داخل الفريق، والتطوير المؤسسي للمدراء والمؤسسين والمهنيين.</p>
+            </article>
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19l6.5-11 4 6.2 2.5-3.7L21 19H3z"/></svg></span>
+              <h3>المرونة النفسية والتحولات</h3>
+              <p>تجاوز التعثرات، استعادة الثقة بنفسك، والاستمرار بخطة واضحة ودعم ثابت في أوقات التغيير.</p>
+            </article>
+            <article class="topic">
+              <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+              <h3>كوتشينج أونلاين بالعربية والإنجليزية</h3>
+              <p>جلسات فردية افتراضية خاصة مع كوتش يتحدث العربية والإنجليزية، من أي مكان في العالم.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="book" class="section" aria-labelledby="book-title">
+        <div class="wrap">
+          <div class="book reveal">
+            <div class="book-cover">
+              <picture>
+                <source srcset="/imgs/book-cover.webp" type="image/webp" />
+                <img src="/imgs/book-cover.jpg" width="720" height="1131" alt="غلاف كتاب Mastering Your Subconscious: دليل شامل للبرمجة اللغوية العصبية لبرمجة العقل، تأليف Tareq Bassem Sweidan" loading="lazy" />
+              </picture>
             </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="topics" class="soft-panel">
-        <div class="section-header">
-          <h2>مجالات الكوتشينج التي نساعدك فيها.</h2>
-          <p>
-            من كوتشينج الحياة والعلاقات إلى البرمجة اللغوية العصبية وإدارة التوتر والثقة بالنفس
-            والقيادة، هذه هي المجالات التي يحضرها عملاؤنا إلى جلساتهم. جميع الجلسات أونلاين
-            بالعربية أو الإنجليزية.
-          </p>
-        </div>
-        <div class="faq-grid">
-          <article class="faq-card">
-            <h3>كوتشينج العلاقات والأزواج</h3>
-            <p>مهارات التواصل والإنصات، وضع الحدود الصحية، إعادة بناء الثقة، الانسجام الأسري، دعم العلاقة الزوجية، وإدارة الخلافات باحترام.</p>
-          </article>
-          <article class="faq-card">
-            <h3>التوتر والقلق والتوازن العاطفي</h3>
-            <p>إدارة التوتر، التفكير الزائد، تهدئة الضجيج الداخلي، تنظيم المشاعر، التعافي من الإرهاق، ودعم كوتشينج للقلق ببناء عادات يومية ثابتة.</p>
-          </article>
-          <article class="faq-card">
-            <h3>الثقة بالنفس وتقدير الذات</h3>
-            <p>استبدال المعتقدات المحدِّدة، بناء قيمة الذات، التعبير عن رأيك دون شعور بالذنب، وتعزيز الوعي الذاتي وعقلية واثقة وهادئة.</p>
-          </article>
-          <article class="faq-card">
-            <h3>البرمجة اللغوية العصبية (NLP) والعقل الباطن</h3>
-            <p>أدوات NLP، تقنيات مستلهمة من التنويم الإيحائي، تغيير العادات، والعمل على العقل الباطن كما في كتاب Mastering Your Subconscious.</p>
-          </article>
-          <article class="faq-card">
-            <h3>الأهداف والغاية والدافعية</h3>
-            <p>تحديد الأهداف، اكتشاف الغاية والاتجاه، الدافعية والمساءلة، الإنتاجية، وضوح المسار المهني، والانتقال إلى مرحلة جديدة من الحياة.</p>
-          </article>
-          <article class="faq-card">
-            <h3>كوتشينج القيادة والتنفيذيين</h3>
-            <p>القيادة الشخصية، الكوتشينج التنفيذي، التواصل داخل الفريق، والتطوير المؤسسي للمدراء والمؤسسين والمهنيين.</p>
-          </article>
-          <article class="faq-card">
-            <h3>المرونة النفسية والتحولات</h3>
-            <p>تجاوز التعثرات، استعادة الثقة بنفسك، والاستمرار بخطة واضحة ودعم ثابت في أوقات التغيير.</p>
-          </article>
-          <article class="faq-card">
-            <h3>كوتشينج أونلاين بالعربية والإنجليزية</h3>
-            <p>جلسات فردية افتراضية خاصة مع كوتش يتحدث العربية والإنجليزية، من أي مكان في العالم.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="book-mini soft-panel">
-        <div class="section-header">
-          <h2>Mastering Your Subconscious</h2>
-          <p>
-            دليل عملي لبناء الوضوح والتوازن العاطفي والزخم اليومي، من تأليف الكوتش Tareq Sweidan.
-            متوفر الآن على أمازون.
-          </p>
-        </div>
-        <div class="cta-group">
-          <a class="cta book-buy" href="https://a.co/d/5RdnGaU" target="_blank" rel="noreferrer">
-            اشترِ الكتاب من أمازون
-          </a>
-          <a class="cta secondary" href="#contact">احجز مكالمة وضوح</a>
-        </div>
-      </section>
-
-      <section id="journey">
-        <div class="section-header">
-          <h2>مسار نموّك، بإرشاد ولطف.</h2>
-          <p>نُبقي الأمور بسيطة وداعمة. ستعرف دائماً على ماذا نعمل ولماذا هو مهم.</p>
-        </div>
-        <div class="timeline">
-          <div class="timeline-step">01 - جلسة تعارف مقصودة لنفهم قصتك</div>
-          <div class="timeline-step">02 - خطة عقلية واضحة مبنية على أهدافك</div>
-          <div class="timeline-step">03 - جلسات أسبوعية أو كل أسبوعين مع مساءلة حقيقية</div>
-          <div class="timeline-step">04 - متابعة التقدّم وخطة للحفاظ على التغيير</div>
-        </div>
-      </section>
-
-      <section class="ceo-section">
-        <div class="section-header">
-          <h2>مؤسس الأكاديمية</h2>
-          <p>
-            يقود الكوتش Tareq Sweidan أكاديمية برينست للكوتشينج بتدريب مهني ونهج يضع العميل أولاً،
-            أخلاقي ودافئ وعملي.
-          </p>
-        </div>
-        <div class="ceo-grid">
-          <article class="ceo-card">
-            <span class="label">المؤسس</span>
-            <h3>Tareq Sweidan</h3>
-            <p class="role">الرئيس التنفيذي والمؤسس</p>
-            <p>
-              حاصل على شهادات في القيادة والكوتشينج الحياتي والبرمجة اللغوية العصبية والتطوير
-              المؤسسي، لمساعدة عملائه على بناء الوضوح والمرونة والتغيير الدائم.
-            </p>
-            <p class="language-note">الدورات والجلسات متاحة بالعربية والإنجليزية.</p>
-          </article>
-          <div class="ceo-credentials-panel">
-            <div>
-              <h3>الشهادات والتدريب</h3>
-              <p>شهادات مهنية تدعم العمل على القيادة والعقلية والنمو.</p>
-            </div>
-            <div class="credibility-grid">
-              <div class="cred-card"><p>كوتش قيادة وتنفيذي مشارك معتمد (NLP)</p></div>
-              <div class="cred-card"><p>ممارس تنويم إيحائي معتمد</p></div>
-              <div class="cred-card"><p>ممارس برمجة لغوية عصبية (NLP) معتمد</p></div>
-              <div class="cred-card"><p>لايف كوتش معتمد</p></div>
-              <div class="cred-card"><p>كوتش تطوير مؤسسي معتمد</p></div>
+            <div class="book-copy">
+              <p class="eyebrow">الكتاب</p>
+              <h2 id="book-title">Mastering Your <em>Subconscious</em></h2>
+              <p class="book-sub">A Comprehensive Guide to Neuro-Linguistic Programming for Mind Programming</p>
+              <p>دليل عملي لبناء الوضوح والتوازن العاطفي والزخم اليومي. متوفر الآن على أمازون.</p>
+              <p class="book-by">تأليف Tareq Bassem Sweidan</p>
+              <div class="btn-row">
+                <a class="btn btn--orange" href="https://a.co/d/5RdnGaU" target="_blank" rel="noopener noreferrer"><span>اشترِ الكتاب من أمازون</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="btn btn--ghost" href="#contact">احجز مكالمة وضوح</a>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
-      <section id="faq" class="soft-panel">
-        <div class="section-header">
-          <h2>أسئلة شائعة قبل أن تبدأ.</h2>
-          <p>هذه بعض الأسئلة الأكثر شيوعاً. وإن احتجت أي شيء آخر فراسلنا.</p>
-        </div>
-        <div class="faq-grid">
-          <article class="faq-card">
-            <h3>هل الكوتشينج مناسب إذا كنت أشعر بالإرهاق؟</h3>
-            <p>نعم. نبدأ بهدوء ونركّز على الاستقرار أولاً، ولن ندفعك أسرع مما تشعر أنه آمن.</p>
-          </article>
-          <article class="faq-card">
-            <h3>هل تقدمون الجلسات بالعربية؟</h3>
-            <p>نعم. الجلسات والدورات متاحة بالعربية أو الإنجليزية أو بالاثنتين معاً في الجلسة نفسها.</p>
-          </article>
-          <article class="faq-card">
-            <h3>هل الجلسات أونلاين؟</h3>
-            <p>نعم. الجلسات متاحة عبر الإنترنت لتنضم من أي مكان تشعر فيه بالخصوصية والراحة.</p>
-          </article>
-          <article class="faq-card">
-            <h3>كم يستغرق حجز أول جلسة؟</h3>
-            <p>نرد عادةً خلال 12 ساعة، ونحدد مكالمة الوضوح الأولى خلال أيام قليلة.</p>
-          </article>
-          <article class="faq-card">
-            <h3>ما هي البرمجة اللغوية العصبية (NLP) في الكوتشينج؟</h3>
-            <p>أدوات عملية في اللغة والتفكير تساعدك على ملاحظة المعتقدات المحدِّدة، وتغيير الأنماط غير المفيدة، وبناء عادات تدعم أهدافك.</p>
-          </article>
-          <article class="faq-card">
-            <h3>هل يساعد الكوتشينج في مشاكل العلاقات والتواصل؟</h3>
-            <p>يساعدك على الإنصات بشكل أفضل، والتعبير بوضوح، ووضع حدود صحية، والحضور بصبر أكبر في علاقات الحب والأسرة والعمل.</p>
-          </article>
-          <article class="faq-card">
-            <h3>هل الكوتشينج هو نفسه العلاج النفسي؟</h3>
-            <p>لا. الكوتشينج دعم موجَّه نحو المستقبل للعقلية والعلاقات والأهداف، وليس علاجاً نفسياً أو طبياً ولا بديلاً عن الرعاية المتخصصة في الصحة النفسية.</p>
-          </article>
+      <section id="journey" class="section section--navy" aria-labelledby="journey-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">رحلتك</p>
+            <h2 id="journey-title">مسار نموّك، <em>بإرشاد ولطف</em>.</h2>
+            <p>نُبقي الأمور بسيطة وداعمة. ستعرف دائماً على ماذا نعمل ولماذا هو مهم.</p>
+          </div>
+          <ol class="steps" data-stagger="0.1">
+            <li class="step"><span class="step-num" aria-hidden="true">01</span><h3>جلسة تعارف مقصودة لنفهم قصتك</h3></li>
+            <li class="step"><span class="step-num" aria-hidden="true">02</span><h3>خطة عقلية واضحة مبنية على أهدافك</h3></li>
+            <li class="step"><span class="step-num" aria-hidden="true">03</span><h3>جلسات أسبوعية أو كل أسبوعين مع مساءلة حقيقية</h3></li>
+            <li class="step"><span class="step-num" aria-hidden="true">04</span><h3>متابعة التقدّم وخطة للحفاظ على التغيير</h3></li>
+          </ol>
         </div>
       </section>
-
-      <section id="contact">
-        <div class="contact">
-          <div class="section-header">
-            <h2>هل أنت مستعد لتحسين علاقاتك وحياتك؟</h2>
-            <p>
-              أخبرنا بما تحمله، وما تريد تغييره، وأين تحتاج الدعم. اتصل أو راسل على
-              <strong class="ltr">+1 (513) 999-4900</strong>، أو احجز جلستك مباشرة.
-            </p>
+      <section id="coach" class="section section--tint" aria-labelledby="coach-title">
+        <div class="wrap coach">
+          <figure class="coach-photo reveal">
+            <img src="/imgs/IMG-20251108-WA0341.jpg" width="1024" height="682" alt="متحدث يخاطب جمهوراً كاملاً تحت إضاءة المسرح" loading="lazy" />
+            <figcaption><strong>العقلية · الزخم · المعنى</strong><span>الدورات والجلسات بالعربية والإنجليزية</span></figcaption>
+          </figure>
+          <div class="coach-copy reveal">
+            <p class="eyebrow">مؤسس الأكاديمية</p>
+            <h2 id="coach-title">الكوتش <em>Tareq Sweidan</em></h2>
+            <p class="lead">يقود الكوتش Tareq Sweidan أكاديمية برينست للكوتشينج بتدريب مهني ونهج يضع العميل أولاً، أخلاقي ودافئ وعملي.</p>
+            <p class="lead">حاصل على شهادات في القيادة والكوتشينج الحياتي والبرمجة اللغوية العصبية والتطوير المؤسسي، لمساعدة عملائه على بناء الوضوح والمرونة والتغيير الدائم. الرئيس التنفيذي والمؤسس.</p>
+            <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>الدورات والجلسات متاحة بالعربية والإنجليزية.</p>
+            <h3>الشهادات والتدريب</h3>
+            <p class="sub">شهادات مهنية تدعم العمل على القيادة والعقلية والنمو.</p>
+            <ul class="certs">
+              <li class="cert"><img src="/imgs/certs/cert-leadership-executive-coach.jpg" width="1290" height="180" alt="كوتش قيادة وتنفيذي مشارك معتمد (NLP)" loading="lazy" /><span>كوتش قيادة وتنفيذي مشارك معتمد (NLP)</span></li>
+              <li class="cert"><img src="/imgs/certs/cert-hypnosis-practitioner.jpg" width="1290" height="180" alt="ممارس تنويم إيحائي معتمد" loading="lazy" /><span>ممارس تنويم إيحائي معتمد</span></li>
+              <li class="cert"><img src="/imgs/certs/cert-nlp-practitioner.jpg" width="1290" height="180" alt="ممارس برمجة لغوية عصبية (NLP) معتمد" loading="lazy" /><span>ممارس برمجة لغوية عصبية (NLP) معتمد</span></li>
+              <li class="cert"><img src="/imgs/certs/cert-life-coach.jpg" width="1290" height="180" alt="لايف كوتش معتمد" loading="lazy" /><span>لايف كوتش معتمد</span></li>
+              <li class="cert"><img src="/imgs/certs/cert-organizational-development-coach.jpg" width="1290" height="180" alt="كوتش تطوير مؤسسي معتمد" loading="lazy" /><span>كوتش تطوير مؤسسي معتمد</span></li>
+            </ul>
           </div>
-          <div class="contact-actions">
-            <a class="cta primary" href="https://wa.me/15139994900" target="_blank" rel="noreferrer">راسلنا على واتساب</a>
-            <a class="cta secondary" href="https://t.me/brainset_coaching_academy" target="_blank" rel="noreferrer">تيليجرام</a>
-            <a class="cta secondary" href="tel:+15139994900">اتصل الآن</a>
-            <a class="cta secondary" href="/#contact" lang="en" hreflang="en">Booking form (English)</a>
+        </div>
+      </section>
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-head section-head--center reveal">
+            <p class="eyebrow">أسئلة شائعة</p>
+            <h2 id="faq-title">إجابات سريعة قبل أن <em>تبدأ</em>.</h2>
+            <p>هذه بعض الأسئلة الأكثر شيوعاً. وإن احتجت أي شيء آخر فراسلنا.</p>
+          </div>
+          <div class="faq" data-stagger="0.05">
+            <details>
+              <summary><h3>هل الكوتشينج مناسب إذا كنت أشعر بالإرهاق؟</h3></summary>
+              <p>نعم. نبدأ بهدوء ونركّز على الاستقرار أولاً، ولن ندفعك أسرع مما تشعر أنه آمن.</p>
+            </details>
+            <details>
+              <summary><h3>هل تقدمون الجلسات بالعربية؟</h3></summary>
+              <p>نعم. الجلسات والدورات متاحة بالعربية أو الإنجليزية أو بالاثنتين معاً في الجلسة نفسها.</p>
+            </details>
+            <details>
+              <summary><h3>هل الجلسات أونلاين؟</h3></summary>
+              <p>نعم. الجلسات متاحة عبر الإنترنت لتنضم من أي مكان تشعر فيه بالخصوصية والراحة.</p>
+            </details>
+            <details>
+              <summary><h3>كم يستغرق حجز أول جلسة؟</h3></summary>
+              <p>نرد عادةً خلال 12 ساعة، ونحدد مكالمة الوضوح الأولى خلال أيام قليلة.</p>
+            </details>
+            <details>
+              <summary><h3>ما هي البرمجة اللغوية العصبية (NLP) في الكوتشينج؟</h3></summary>
+              <p>أدوات عملية في اللغة والتفكير تساعدك على ملاحظة المعتقدات المحدِّدة، وتغيير الأنماط غير المفيدة، وبناء عادات تدعم أهدافك.</p>
+            </details>
+            <details>
+              <summary><h3>هل يساعد الكوتشينج في مشاكل العلاقات والتواصل؟</h3></summary>
+              <p>يساعدك على الإنصات بشكل أفضل، والتعبير بوضوح، ووضع حدود صحية، والحضور بصبر أكبر في علاقات الحب والأسرة والعمل.</p>
+            </details>
+            <details>
+              <summary><h3>هل الكوتشينج هو نفسه العلاج النفسي؟</h3></summary>
+              <p>لا. الكوتشينج دعم موجَّه نحو المستقبل للعقلية والعلاقات والأهداف، وليس علاجاً نفسياً أو طبياً ولا بديلاً عن الرعاية المتخصصة في الصحة النفسية.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="wrap">
+          <div class="contact-wrap reveal">
+            <div class="contact-info">
+              <p class="eyebrow">ابدأ من هنا</p>
+              <h2 id="contact-title">هل أنت مستعد لتحسين <em>علاقاتك</em> وحياتك؟</h2>
+              <p>أخبرنا بما تحمله، وما تريد تغييره، وأين تحتاج الدعم. اتصل أو راسلنا وسنعود إليك.</p>
+              <ul class="contact-list">
+              <li><a href="tel:+15139994900"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><small>اتصل الآن</small><span class="ltr">+1 (513) 999-4900</span></span></a></li>
+              <li><a href="https://wa.me/15139994900" target="_blank" rel="noopener noreferrer"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span><span><small>راسلنا على واتساب</small><span class="ltr">+1 (513) 999-4900</span></span></a></li>
+              <li><a href="https://t.me/brainset_coaching_academy" target="_blank" rel="noopener noreferrer"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4L3 11l6 2.5L11 20l3-4.5 5 3.5L21 4z"/><path d="M9 13.5L21 4"/></svg></span><span><small>Telegram</small><span class="ltr">@brainset_coaching_<wbr>academy</span></span></a></li>
+              <li><span><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>المقر</small>هاميلتون، أوهايو، الولايات المتحدة</span></span></li>
+              </ul>
+            </div>
+            <div class="contact-form-side">
+              <h3>احجز مكالمة وضوح</h3>
+              <p>نرد عادةً خلال 12 ساعة، ونحدد مكالمة الوضوح الأولى خلال أيام قليلة.</p>
+              <div class="btn-row">
+                <a class="btn btn--orange" href="https://wa.me/15139994900" target="_blank" rel="noopener noreferrer"><span>راسلنا على واتساب</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="btn " href="https://t.me/brainset_coaching_academy" target="_blank" rel="noopener noreferrer"><span>تيليجرام</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="btn btn--ghost" href="/#contact" lang="en" hreflang="en">Booking form (English)</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div>
-          <div class="footer-title">Brainset Coaching Academy</div>
-          <p class="footer-meta">أكاديمية برينست للكوتشينج. بُنيت للنمو الدائم والتغيير اللطيف.</p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img class="brand-mark" src="/imgs/brainset-mark.png" alt="" width="48" height="48" loading="lazy" />
+              <strong>Brainset Coaching Academy</strong>
+            </div>
+            <p>بُنيت للنمو الدائم والتغيير اللطيف.</p>
+          </div>
+          <div class="footer-col">
+            <h4>استكشف</h4>
+          <a href="#services">الخدمات</a>
+          <a href="#topics">المجالات</a>
+          <a href="#journey">الرحلة</a>
+          <a href="#coach">المؤسس</a>
+          <a href="#faq">أسئلة شائعة</a>
+          <a href="/">English version</a>
+          </div>
+          <div class="footer-col">
+            <h4>تواصل</h4>
+            <a class="ltr" href="tel:+15139994900">+1 (513) 999-4900</a>
+            <a href="https://wa.me/15139994900" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://t.me/brainset_coaching_academy" target="_blank" rel="noopener noreferrer">Telegram: @brainset_coaching_academy</a>
+            <span>هاميلتون، أوهايو، الولايات المتحدة</span>
+          </div>
         </div>
-        <div class="footer-contact">
-          <span class="footer-label">تواصل</span>
-          <a href="tel:+15139994900" class="ltr">+1 (513) 999-4900</a>
-          <a href="https://t.me/brainset_coaching_academy" target="_blank" rel="noreferrer">تيليجرام: @brainset_coaching_academy</a>
-          <a href="/" lang="en" hreflang="en">English version</a>
-          <span class="footer-location">هاميلتون، أوهايو، الولايات المتحدة</span>
-        </div>
+        <div class="footer-bottom">© 2026 Brainset Coaching Academy. جميع الحقوق محفوظة.</div>
       </div>
     </footer>
+    <a class="btn btn--orange mobile-cta" href="#contact"><span>احجز مكالمة وضوح</span><span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+
+    <script src="/assets/site.js?v=20261209"></script>
   </body>
 </html>
