@@ -2237,6 +2237,12 @@ body.modal-open {
   min-width: 160px;
 }
 
+.status-dialog .status-close.btn {
+  padding: 8px 32px;
+  margin-top: 8px;
+  min-height: 48px;
+}
+
 /* ---------- Motion ---------- */
 .js .reveal {
   opacity: 0;
