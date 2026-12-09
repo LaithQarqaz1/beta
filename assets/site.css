@@ -2579,3 +2579,40 @@ html[dir="rtl"] .ticker-track {
     transform: none;
   }
 }
+
+/* Arabic translations of forced-LTR bits */
+html[lang="ar"] .brand-text strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  direction: rtl;
+}
+
+html[lang="ar"] .brand-text span {
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  text-transform: none;
+  direction: rtl;
+}
+
+.hv-badge .ring--dots {
+  inset: 7px;
+  width: auto;
+  height: auto;
+  border: 1.6px dashed rgba(16, 35, 63, 0.5);
+  border-radius: 50%;
+}
+
+html[lang="ar"] .book-sub {
+  direction: rtl;
+}
+
+.book-copy > p.book-orig {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+html[lang="ar"] .book-copy > p.book-orig {
+  direction: rtl;
+}
